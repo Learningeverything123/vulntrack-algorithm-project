@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>VulnTrack | Security Risk Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="algorithms.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Project information">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">V</span><span>Vuln<span class="brand-accent">Track</span></span></div>
+      <div class="nav-label">COMP 3305 PROJECT</div>
+      <div class="nav-active"><span class="nav-icon" aria-hidden="true">▦</span> Dashboard</div>
+      <div class="sidebar-divider"></div>
+      <div class="side-section-label">CORE ALGORITHMS</div>
+      <div class="side-item"><span class="side-dot purple"></span> Merge Sort</div>
+      <div class="side-item"><span class="side-dot teal"></span> Linear Search</div>
+      <div class="side-footer">
+        <div class="small-emblem">◎</div>
+        <div><strong>Learning project</strong><span>Demo data only — not a live vulnerability scanner.</span></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="top-bar">
+        <div><div class="eyebrow">SECURITY OPERATIONS / OVERVIEW</div><h1>Vulnerability dashboard</h1><p class="lead">Track, search, and prioritize vulnerabilities using algorithms you wrote yourself.</p></div>
+        <span class="project-pill"><span class="live-dot"></span> Local demo</span>
+      </header>
+
+      <section class="stats" aria-label="Vulnerability totals">
+        <article class="stat-card"><div class="stat-top"><span>All vulnerabilities</span><span class="stat-icon blue">▤</span></div><strong id="stat-total">0</strong><small>Records in current dataset</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Critical</span><span class="stat-icon red">!</span></div><strong id="stat-critical">0</strong><small>Severity 9.0–10.0</small></article>
+        <article class="stat-card"><div class="stat-top"><span>High</span><span class="stat-icon orange">▲</span></div><strong id="stat-high">0</strong><small>Severity 7.0–8.9</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Medium / Low</span><span class="stat-icon teal">◈</span></div><strong id="stat-other">0</strong><small>Severity below 7.0</small></article>
+      </section>
+
+      <section class="work-grid">
+        <section class="panel add-panel" aria-labelledby="form-title">
+          <div class="panel-heading"><div><span class="overline">RECORD MANAGEMENT</span><h2 id="form-title">Add a vulnerability</h2></div><span class="heading-glyph">＋</span></div>
+          <form id="add-form">
+            <label for="new-id">Vulnerability ID</label>
+            <input id="new-id" name="id" type="text" maxlength="32" placeholder="CVE-2026-12345" autocomplete="off" required />
+            <label for="new-name">Description</label>
+            <input id="new-name" name="name" type="text" maxlength="100" placeholder="Example: access control weakness" required />
+            <label for="new-score">Severity score (0–10)</label>
+            <input id="new-score" name="severity" type="number" min="0" max="10" step="0.1" placeholder="8.5" required />
+            <button class="button button-primary full-width" type="submit">+ Add vulnerability</button>
+          </form>
+          <p class="hint">Example ID format: CVE-2026-12345. Demo IDs are fictional.</p>
+        </section>
+
+        <section class="panel algorithm-panel" aria-labelledby="algorithm-title">
+          <div class="panel-heading"><div><span class="overline">ALGORITHM LAB</span><h2 id="algorithm-title">Sorting & searching</h2></div><span class="heading-glyph">⌘</span></div>
+          <div class="algorithm-card"><div class="algorithm-heading"><span class="algo-tag purple-tag">01 / SORT</span><strong>Merge Sort</strong></div><p>Splits the list into halves, sorts them, then merges by highest severity score.</p><div class="complexity"><span>Time complexity</span><code>O(n log n)</code></div></div>
+          <div class="algorithm-card"><div class="algorithm-heading"><span class="algo-tag teal-tag">02 / SEARCH</span><strong>Linear Search</strong></div><p>Checks vulnerability IDs one by one until it finds a match.</p><div class="complexity"><span>Worst-case time</span><code>O(n)</code></div></div>
+          <div class="operation-box" aria-live="polite"><div class="operation-label">LAST ALGORITHM RUN</div><div id="operation-name" class="operation-name">No algorithm run yet</div><p id="operation-detail">Use Search or Sort to see how many comparisons are made.</p></div>
+        </section>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="records-title">
+        <div class="records-header"><div><span class="overline">VULNERABILITY REGISTER</span><h2 id="records-title">All records <span id="record-count" class="count-chip">0</span></h2></div><button id="reset-button" type="button" class="button button-light">↺ Reset sample data</button></div>
+        <div class="toolbar">
+          <form id="search-form" class="search-wrap" role="search"><label class="visually-hidden" for="search-id">Search by exact vulnerability ID</label><span aria-hidden="true">⌕</span><input id="search-id" placeholder="Search by ID (e.g., CVE-DEMO-003)" autocomplete="off" required /><button type="submit" class="button button-primary">Search ID</button></form>
+          <button id="sort-button" type="button" class="button button-outline">↓ Sort by severity</button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite">Sample vulnerabilities are loaded. Try searching for CVE-DEMO-003.</div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">VULNERABILITY ID</th><th scope="col">DESCRIPTION</th><th scope="col">SEVERITY</th><th scope="col">RISK LEVEL</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="records-body"></tbody></table></div>
+        <p id="empty-state" class="empty-state" hidden>No vulnerabilities yet. Add one using the form above.</p>
+      </section>
+      <footer class="page-footer">VulnTrack · Educational proof of concept · No real-time vulnerability detection</footer>
+    </main>
+  </div>
+</body>
+</html>
